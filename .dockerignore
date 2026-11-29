@@ -8,3 +8,4 @@ venv/
 start-app.bat
 test/
 mobile_app/
+docs/
