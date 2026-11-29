@@ -27,6 +27,11 @@
   padding: 0;
 }
 
+/* Ensure HTML [hidden] always wins over display: block / flex / inline-flex */
+[hidden] {
+  display: none !important;
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
   background: radial-gradient(circle at top right, #16223b 0%, var(--bg) 55%);
@@ -131,6 +136,7 @@ body {
 }
 
 .card {
+  min-width: 0;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -159,6 +165,10 @@ body {
   background: var(--bg-surface);
   border: 1px solid var(--border);
   color: var(--text-muted);
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .count-badge.has-faces {
@@ -203,11 +213,20 @@ body {
   font-size: 0.85rem;
 }
 
-#webcamVideo,
+#webcamVideo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: 70vh;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
 #resultCanvas {
   display: block;
   max-width: 100%;
-  max-height: 520px;
+  max-height: 70vh;
   width: auto;
   height: auto;
   border-radius: 8px;
@@ -437,15 +456,29 @@ body {
 
 /* Mobile Responsive */
 @media (max-width: 880px) {
+  body {
+    padding: 14px 12px 32px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
   .main-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .viewport {
-    min-height: 280px;
+    min-height: 360px;
+  }
+
+  #webcamVideo,
+  #resultCanvas {
+    max-height: 72vh;
   }
 
   .controls .btn {
-    flex: 1 1 auto;
+    flex: 1 1 100%;
   }
 }
