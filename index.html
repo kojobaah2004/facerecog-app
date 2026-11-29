@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Face Recognition System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 8V6a2 2 0 0 1 2-2h2" />
+            <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+            <path d="M20 16v2a2 2 0 0 1-2 2h-2" />
+            <path d="M8 20H6a2 2 0 0 1-2-2v-2" />
+            <circle cx="12" cy="10" r="3" />
+            <path d="M7.5 17.5a4.5 4.5 0 0 1 9 0" />
+          </svg>
+        </div>
+        <div>
+          <h1>Face Recognition System</h1>
+          <p class="subtitle">YOLO Real-Time Facial Detection &amp; Identification</p>
+        </div>
+      </div>
+
+      <!-- Backend connection status pill -->
+      <div class="status-pill" id="apiStatus" title="FastAPI Backend Status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Checking API...</span>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Content -->
+    <main class="main-grid">
+      <!-- Left: Image / Webcam Preview & Bounding Box Canvas -->
+      <section class="card viewer-card">
+        <div class="card-header">
+          <h2>Detection Viewport</h2>
+          <span class="meta-badge" id="imageMeta">No image loaded</span>
+        </div>
+
+        <div class="viewport" id="viewport">
+          <!-- Placeholder shown before any image or webcam is active -->
+          <div class="empty-state" id="emptyState">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <circle cx="9" cy="10" r="2" />
+              <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.1 0L7 18" />
+            </svg>
+            <p>Upload a photo or open your webcam to recognize faces</p>
+            <span>Supports JPG and PNG images</span>
+          </div>
+
+          <!-- Live webcam stream element (hidden until webcam starts) -->
+          <video id="webcamVideo" autoplay playsinline muted hidden></video>
+
+          <!-- Canvas where the image and green bounding boxes are drawn -->
+          <canvas id="resultCanvas" hidden></canvas>
+
+          <!-- Loading overlay while calling POST /predict -->
+          <div class="loading-overlay" id="loadingOverlay" hidden>
+            <div class="spinner"></div>
+            <p>Analyzing faces...</p>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="controls">
+          <!-- Hidden file input triggered by Upload Image button -->
+          <input type="file" id="imageInput" accept="image/jpeg,image/png,image/*" hidden />
+
+          <button type="button" class="btn btn-primary" id="uploadBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            Upload Image
+          </button>
+
+          <button type="button" class="btn btn-secondary" id="webcamBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 7l-7 5 7 5V7z" />
+              <rect x="1" y="5" width="15" height="14" rx="2" />
+            </svg>
+            Use Webcam
+          </button>
+
+          <!-- Webcam-only controls shown while camera is active -->
+          <button type="button" class="btn btn-accent" id="snapshotBtn" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="4" />
+            </svg>
+            Take Snapshot
+          </button>
+
+          <button type="button" class="btn btn-ghost" id="stopWebcamBtn" hidden>
+            Stop Camera
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Results Panel -->
+      <aside class="card results-card">
+        <div class="card-header">
+          <h2>Recognition Results</h2>
+          <span class="count-badge" id="faceCount">0 faces</span>
+        </div>
+
+        <!-- Error / Warning message banner -->
+        <div class="alert alert-error" id="errorBanner" hidden></div>
+
+        <!-- Empty or No-face message -->
+        <div class="results-empty" id="resultsEmpty">
+          <p id="resultsEmptyText">Results will appear here after you upload an image or take a webcam snapshot.</p>
+        </div>
+
+        <!-- List of detected faces: "Kwame - 94% - Face 1" -->
+        <ul class="results-list" id="resultsList" hidden></ul>
+
+        <!-- Footer info -->
+        <div class="api-config">
+          <label for="apiUrlInput">Backend URL</label>
+          <div class="api-input-row">
+            <input type="text" id="apiUrlInput" value="http://127.0.0.1:8000" />
+            <button type="button" class="btn btn-small" id="recheckBtn">Test</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
