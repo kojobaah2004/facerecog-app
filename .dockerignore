@@ -7,3 +7,4 @@ venv/
 .gitignore
 start-app.bat
 test/
+mobile_app/
