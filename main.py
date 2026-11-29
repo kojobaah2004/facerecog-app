@@ -61,22 +61,28 @@ def get_class_name(class_id: int) -> str:
     return str(class_id)
 
 
+NO_CACHE_HEADERS = {
+    "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+    "Pragma": "no-cache",
+}
+
+
 @app.get("/")
 def serve_index():
     """Serve the main Face Recognition System web page."""
-    return FileResponse("index.html", media_type="text/html")
+    return FileResponse("index.html", media_type="text/html", headers=NO_CACHE_HEADERS)
 
 
 @app.get("/style.css")
 def serve_css():
     """Serve the stylesheet for index.html."""
-    return FileResponse("style.css", media_type="text/css")
+    return FileResponse("style.css", media_type="text/css", headers=NO_CACHE_HEADERS)
 
 
 @app.get("/script.js")
 def serve_js():
     """Serve the client-side JavaScript for index.html."""
-    return FileResponse("script.js", media_type="application/javascript")
+    return FileResponse("script.js", media_type="application/javascript", headers=NO_CACHE_HEADERS)
 
 
 @app.get("/health")
